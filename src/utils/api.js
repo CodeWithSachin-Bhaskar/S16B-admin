@@ -1,4 +1,9 @@
-export const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const ENV_API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  /^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)$/i.test(window.location.hostname);
+
+export const API_BASE = ENV_API_BASE || (isLocalHost ? '' : 'https://s16b-backend.onrender.com');
 
 export const getAdminToken = () => localStorage.getItem('s16b_admin_token') || '';
 export const setAdminToken = (token) => {
