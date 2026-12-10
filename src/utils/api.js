@@ -1,4 +1,4 @@
-export const API_BASE = import.meta.env.VITE_API_URL || '';
+export const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 export const getAdminToken = () => localStorage.getItem('s16b_admin_token') || '';
 export const setAdminToken = (token) => {
